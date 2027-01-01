@@ -18,7 +18,8 @@ jobs:
         with:
           dotnet-version: 8.0.x
       - name: Run unit tests
-        run: dotnet test tests/MediaPreview.Tests/MediaPreview.Tests.csproj -c Release --verbosity minimal
+        run: |
+          dotnet test tests/MediaPreview.Tests/MediaPreview.Tests.csproj -c Release --verbosity minimal
           dotnet test tests/QuickLookPro.Geo.Tests/QuickLookPro.Geo.Tests.csproj -c Release --verbosity minimal
       - name: Pack NuGet packages
         run: |
