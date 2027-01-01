@@ -11,7 +11,9 @@ Shared core library for the QuickLook Pro plugin suite for [QuickLook](https://g
 ## Contents
 
 - `MediaPreview.Core`: video/audio format routing (`MediaFormats`), UI language detection and `Translations.config` loader (`UiLanguage`, `UiLanguageDetector`), translation keys (`LocKeys`), external subtitle discovery and SRT/WebVTT/ASS parsing (`SubtitleSidecar`), external LRC lyrics parsing (`LyricsSidecar`), GPS coordinate parsing (`GeoCoordinates`).
-- Published as the NuGet package `QuickLookPro.Core` to GitHub Packages.
+- `QuickLookPro.Geo` (`GeoGeocoder`, `GeoPlace`, `GeoLanguage`, GeoNames dataset `Geo/geo-data.bin.gz.part*` and `tools/geonames/build_geo_data.py`): offline reverse geocoding used by Photo Pro and Video Pro (English names by default, Chinese for China / Hong Kong / Macao / Taiwan in Chinese UI).
+
+Both are published as NuGet packages (`QuickLookPro.Core`, `QuickLookPro.Geo`) to GitHub Packages.
 
 ## Licence
 

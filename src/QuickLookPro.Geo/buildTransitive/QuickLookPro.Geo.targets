@@ -1,0 +1,9 @@
+<Project>
+  <!-- Copy the Geo dataset next to the consuming plugin so GeoGeocoder.Shared can load it. -->
+  <Target Name="QuickLookProGeoCopyData" AfterTargets="Build">
+    <ItemGroup>
+      <_QuickLookProGeoData Include="$(MSBuildThisFileDirectory)..\content\Geo\geo-data.bin.gz*" />
+    </ItemGroup>
+    <Copy SourceFiles="@(_QuickLookProGeoData)" DestinationFolder="$(TargetDir)Geo\" SkipUnchangedFiles="true" Condition="'@(_QuickLookProGeoData)' != ''" />
+  </Target>
+</Project>

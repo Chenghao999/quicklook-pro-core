@@ -19,8 +19,11 @@ jobs:
           dotnet-version: 8.0.x
       - name: Run unit tests
         run: dotnet test tests/MediaPreview.Tests/MediaPreview.Tests.csproj -c Release --verbosity minimal
-      - name: Pack NuGet package
-        run: dotnet pack src/MediaPreview.Core/MediaPreview.Core.csproj -c Release -o artifacts
+          dotnet test tests/QuickLookPro.Geo.Tests/QuickLookPro.Geo.Tests.csproj -c Release --verbosity minimal
+      - name: Pack NuGet packages
+        run: |
+          dotnet pack src/MediaPreview.Core/MediaPreview.Core.csproj -c Release -o artifacts
+          dotnet pack src/QuickLookPro.Geo/QuickLookPro.Geo.csproj -c Release -o artifacts
       - name: Publish to GitHub Packages
         if: github.event_name != 'pull_request'
         shell: bash

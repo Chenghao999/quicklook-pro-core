@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>netstandard2.0;net8.0</TargetFrameworks>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <RootNamespace>QuickLookPro.Geo</RootNamespace>
+    <AssemblyName>QuickLookPro.Geo</AssemblyName>
+    <PackageId>QuickLookPro.Geo</PackageId>
+    <Version>1.0.0</Version>
+    <Authors>Chenghao Li</Authors>
+    <Description>Offline reverse geocoding (GeoNames + Natural Earth) shared by the QuickLook Pro suite: Photo Pro and Video Pro.</Description>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Content Include="Geo\geo-data.bin.gz*" CopyToOutputDirectory="PreserveNewest" Pack="true" PackagePath="content\Geo\" />
+    <None Include="buildTransitive\QuickLookPro.Geo.targets" Pack="true" PackagePath="buildTransitive\QuickLookPro.Geo.targets" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(TargetFramework)' == 'netstandard2.0'">
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
+
+</Project>
