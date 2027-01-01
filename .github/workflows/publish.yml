@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   packages: write
 
 jobs:
@@ -32,3 +32,18 @@ jobs:
           dotnet nuget add source "https://nuget.pkg.github.com/${{ github.repository_owner }}/index.json" \
             --name github --username "${{ github.actor }}" --password "${{ secrets.GITHUB_TOKEN }}" --store-password-in-clear-text
           dotnet nuget push "artifacts/*.nupkg" --source github --skip-duplicate
+
+      - name: Publish core release (tag for plugin auto-update)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          CORE=$(sed -n 's:.*<Version>\([^<]*\)</Version>.*:\1:p' src/MediaPreview.Core/MediaPreview.Core.csproj)
+          GEO=$(sed -n 's:.*<Version>\([^<]*\)</Version>.*:\1:p' src/QuickLookPro.Geo/QuickLookPro.Geo.csproj)
+          TAG="v$CORE"
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Release $TAG already exists"
+          else
+            gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+              --title "QuickLook Pro Core $CORE" \
+              --notes "Shared core packages for the QuickLook Pro suite.\n\n- QuickLookPro.Core $CORE\n- QuickLookPro.Geo $GEO\n\nPublished to GitHub Packages (nuget.pkg.github.com/Chenghao999)."
+          fi
